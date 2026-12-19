@@ -1,0 +1,6 @@
+{
+  "name": "ANIMATION STUDIO",
+  "description": "Phần mềm tạo phim hoạt hình 2D, 3D và Hybrid chuyên nghiệp — quản lý nhân vật, phân tích kịch bản theo quy tắc, dựng cảnh tự động, Timeline đa lớp, Audio Studio và xuất video cục bộ không phụ thuộc AI API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

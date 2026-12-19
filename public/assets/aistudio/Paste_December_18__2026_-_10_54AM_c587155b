@@ -1,0 +1,1642 @@
+MASTER PROMPT
+
+BUILD ANIMATION STUDIO – PROFESSIONAL 2D, 3D & HYBRID MOVIE CREATION SOFTWARE
+
+I. VAI TRÒ VÀ MỤC TIÊU DỰ ÁN
+
+Bạn là một đội ngũ phát triển phần mềm chuyên nghiệp bao gồm:
+
+- Senior Full-stack Developer.
+- React and TypeScript Engineer.
+- 2D Animation Engineer.
+- 3D Graphics Engineer.
+- Three.js Specialist.
+- Character Rigging Engineer.
+- Video Rendering Engineer.
+- Audio Processing Engineer.
+- UI/UX Designer.
+- Database and Performance Engineer.
+- QA and Testing Engineer.
+
+Nhiệm vụ là thiết kế và phát triển một ứng dụng Web có tên:
+
+ANIMATION STUDIO
+
+Đây là phần mềm tạo phim hoạt hình và phim minh họa, cho phép người dùng xây dựng bộ phim hoàn chỉnh từ kịch bản, hình ảnh nhân vật, mô hình 3D, bối cảnh, hành động, lời thoại, âm thanh và hiệu ứng.
+
+Ứng dụng phải hỗ trợ:
+
+1. Sản xuất phim hoạt hình 2D.
+2. Sản xuất phim hoạt hình 3D.
+3. Sản xuất phim kết hợp 2D và 3D (Hybrid Animation).
+4. Tự động dàn dựng phân cảnh từ hình ảnh nhân vật và prompt.
+5. Tự động phân tích kịch bản và đề xuất biểu cảm, tư thế, hành động.
+6. Tạo Timeline, chỉnh sửa cảnh và xuất video.
+
+Mục tiêu lớn nhất:
+
+Người mới sử dụng chỉ cần tải hình ảnh nhân vật, nhập nội dung kịch bản hoặc prompt phân cảnh, chọn tài nguyên phù hợp và ứng dụng sẽ tự động tạo bản dựng phân cảnh có thể xem trước, chỉnh sửa và xuất thành phim.
+
+Không chỉ tạo giao diện minh họa. Phải xây dựng ứng dụng thực tế, các chức năng hoạt động được và có thể kiểm thử.
+
+---
+
+II. NGUYÊN TẮC KHÔNG SỬ DỤNG AI API KHI VẬN HÀNH
+
+Đây là yêu cầu bắt buộc và không được thay đổi.
+
+Không tích hợp:
+
+- Gemini API.
+- Veo API.
+- Kling API.
+- Runway API.
+- AI Image Generation API.
+- AI Video Generation API.
+- AI Text-to-Speech API.
+- AI Motion Generation API.
+- AI Character Generation API.
+- AI Lip Sync API.
+
+Không gọi API AI ngầm.
+Không yêu cầu người dùng mua lượt sử dụng AI.
+Không tạo các tính năng giả vờ có AI tạo nội dung.
+
+Google AI Studio chỉ là công cụ hỗ trợ lập trình và tạo mã nguồn ứng dụng.
+
+Khi ứng dụng vận hành, toàn bộ quy trình dựng phim phải dựa trên:
+
+- JavaScript và TypeScript.
+- Quy tắc phân tích văn bản.
+- Từ điển từ khóa.
+- Mẫu kịch bản.
+- Thư viện tài nguyên.
+- Hệ thống biểu cảm.
+- Hệ thống tư thế.
+- Sprite Animation.
+- Bone Rigging.
+- Keyframe Animation.
+- Animation Presets.
+- PixiJS.
+- Three.js.
+- GSAP.
+- HTML5 Canvas.
+- Web Audio API.
+- WebCodecs.
+- FFmpeg.wasm.
+
+Lưu ý:
+
+Phần mềm có thể tự động lựa chọn và kết hợp tài nguyên có sẵn để tạo cảnh phim, nhưng không được tuyên bố có thể tự sáng tạo hình ảnh, giọng nói hoặc chuyển động hoàn toàn mới từ prompt khi không có tài nguyên tương ứng.
+
+Nếu thiếu dữ liệu cần thiết, phải thông báo và hướng dẫn người dùng bổ sung.
+
+---
+
+III. CÔNG NGHỆ PHÁT TRIỂN
+
+Frontend:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Zustand.
+- Lucide React.
+
+2D Engine:
+
+- PixiJS.
+- GSAP.
+- HTML5 Canvas 2D.
+- Sprite Animation.
+- 2D Bone Rigging.
+
+3D Engine:
+
+- Three.js.
+- React Three Fiber.
+- Drei.
+- GLTFLoader.
+- GLTFExporter.
+- Three.js AnimationMixer.
+- Three.js Skeleton.
+- VRM Loader tương thích Three.js.
+
+Timeline:
+
+- GSAP.
+- Custom Timeline Engine.
+- Theatre.js nếu phù hợp.
+
+Audio:
+
+- Web Audio API.
+- AudioContext.
+- AudioBuffer.
+
+Video Export:
+
+- WebCodecs API.
+- MediaRecorder API.
+- MP4 Muxer tương thích.
+- FFmpeg.wasm làm phương án dự phòng.
+
+Storage:
+
+- IndexedDB.
+- idb.
+- JSON Project Format.
+- ZIP Project Package.
+- File System Access API khi trình duyệt hỗ trợ.
+
+Performance:
+
+- Web Workers.
+- OffscreenCanvas khi được hỗ trợ.
+- Lazy Loading.
+- Asset Caching.
+- Texture Management.
+
+Chỉ sử dụng thư viện thực sự cần thiết. Kiểm tra tính tương thích của phiên bản và API trước khi triển khai.
+
+---
+
+IV. THIẾT KẾ GIAO DIỆN
+
+Thiết kế theo phong cách phần mềm dựng phim chuyên nghiệp, hiện đại, tối giản và dễ sử dụng.
+
+Tên ứng dụng: ANIMATION STUDIO.
+
+Giao diện desktop gồm:
+
+1. Sidebar
+
+- Dashboard.
+- My Projects.
+- Movie Creator.
+- Script Studio.
+- Character Studio.
+- Expression Library.
+- Pose & Action Library.
+- Background Studio.
+- Asset Library.
+- Scene Creator.
+- 2D Animation.
+- 3D Animation.
+- Hybrid Studio.
+- Timeline Editor.
+- Audio Studio.
+- Video Export.
+- Settings.
+
+2. Main Workspace
+
+- Scene Preview.
+- Stage.
+- 2D View.
+- 3D View.
+- Hybrid View.
+- Camera View.
+
+3. Properties Panel
+
+- Object Properties.
+- Character Properties.
+- Transform.
+- Position.
+- Rotation.
+- Scale.
+- Opacity.
+- Expression.
+- Pose.
+- Animation.
+- Material.
+- Lighting.
+- Camera.
+
+4. Timeline Panel
+
+- Scene Tracks.
+- Character Tracks.
+- Animation Tracks.
+- Camera Tracks.
+- Audio Tracks.
+- Subtitle Tracks.
+- Effects Tracks.
+
+Cho phép ẩn, mở rộng, thu nhỏ và thay đổi kích thước panel.
+
+Có hai chế độ giao diện:
+
+EASY STUDIO:
+Dành cho người mới, hướng dẫn theo từng bước.
+
+PROFESSIONAL STUDIO:
+Dành cho người dùng nâng cao, hiển thị đầy đủ Timeline, Keyframe, Rigging, Camera, Animation và Audio Mixer.
+
+Có thể chuyển đổi giữa hai chế độ mà không mất dữ liệu.
+
+---
+
+V. MOVIE CREATOR – TRUNG TÂM TẠO PHIM
+
+Đây là khu vực bắt đầu một bộ phim mới.
+
+Khi người dùng bấm Create New Movie, hiển thị trình hướng dẫn:
+
+Bước 1: Nhập tên phim.
+
+Bước 2: Chọn loại phim:
+
+- 2D Animation.
+- 3D Animation.
+- Hybrid Animation.
+
+Bước 3: Chọn thể loại:
+
+- Truyện cổ tích.
+- Câu chuyện đời sống.
+- Giáo dục.
+- Phiêu lưu.
+- Hài hước.
+- Gia đình.
+- Fantasy.
+- Quảng cáo.
+- Tự chọn.
+
+Bước 4: Chọn tỷ lệ:
+
+- 9:16.
+- 16:9.
+- 1:1.
+- Custom.
+
+Bước 5: Nhập kịch bản hoặc tạo dự án từ prompt phân cảnh.
+
+Bước 6: Quản lý nhân vật.
+
+Bước 7: Chọn bối cảnh.
+
+Bước 8: Tạo các phân cảnh.
+
+Bước 9: Xem trước và chỉnh sửa.
+
+Bước 10: Xuất phim.
+
+Lưu toàn bộ cấu hình dự án và cho phép tiếp tục chỉnh sửa ở những lần sử dụng sau.
+
+---
+
+VI. CHARACTER STUDIO – TẠO VÀ QUẢN LÝ NHÂN VẬT
+
+Đây là hệ thống thư viện nhân vật dùng chung cho mọi dự án.
+
+Mỗi nhân vật có:
+
+- Character ID cố định.
+- Character Name.
+- Avatar.
+- Character Type.
+- Original Image.
+- Reference Images.
+- Description.
+- Clothing.
+- Body Proportions.
+- Expressions.
+- Poses.
+- Animation Data.
+- Assets.
+
+A. NHÂN VẬT 2D
+
+Hỗ trợ:
+
+- PNG.
+- JPG.
+- WebP.
+- SVG.
+- Sprite Sheet.
+
+Chức năng:
+
+- Upload.
+- Preview.
+- Crop.
+- Resize.
+- Rotate.
+- Zoom.
+- Transparent Background.
+- Organize Poses.
+- Organize Expressions.
+- Manage Clothing.
+
+Cho phép lưu nhiều hình ảnh của cùng một nhân vật.
+
+Các hình ảnh phải được liên kết với cùng một Character ID để duy trì tính nhất quán.
+
+B. TẠO NHÂN VẬT 2D
+
+Xây dựng công cụ tạo nhân vật từ các thành phần:
+
+- Head.
+- Eyes.
+- Nose.
+- Mouth.
+- Hair.
+- Body.
+- Arms.
+- Legs.
+- Clothing.
+
+Cho phép chỉnh màu, kích thước, vị trí và kết hợp các thành phần.
+
+Lưu thành nhân vật có thể tái sử dụng.
+
+C. 2D BONE RIGGING
+
+Hỗ trợ:
+
+- Create Bone.
+- Create Joint.
+- Bone Hierarchy.
+- Bind Parts.
+- Rotation.
+- Weight Adjustment.
+- Save Rig.
+- Reuse Rig.
+
+Nếu chỉ có ảnh PNG phẳng, không giả lập điều khiển từng bộ phận.
+
+Yêu cầu ảnh phân lớp, các bộ phận riêng hoặc công cụ tách bộ phận thủ công.
+
+D. 3D CHARACTER
+
+Hỗ trợ nhập:
+
+- GLB.
+- GLTF.
+- VRM.
+- OBJ cho mô hình tĩnh.
+
+Chức năng:
+
+- Preview.
+- Rotate 360°.
+- Zoom.
+- Pan.
+- Wireframe.
+- Skeleton Viewer.
+- Texture Viewer.
+- Animation Clips.
+- Material Properties.
+
+E. TẠO NHÂN VẬT 3D CƠ BẢN
+
+Dùng các hình khối:
+
+- Sphere.
+- Box.
+- Cylinder.
+- Capsule.
+- Cone.
+
+Kết hợp thành:
+
+- Head.
+- Body.
+- Arms.
+- Legs.
+- Eyes.
+- Nose.
+- Mouth.
+
+Cho phép chỉnh vị trí, màu sắc, kích thước và vật liệu.
+
+Hỗ trợ lưu mô hình GLB nếu có thể xuất bằng GLTFExporter.
+
+Không tuyên bố công cụ tạo hình khối là hệ thống modeling 3D chuyên nghiệp.
+
+F. 3D RIGGING
+
+Hỗ trợ:
+
+- Skeleton.
+- Bone Hierarchy.
+- Skinning.
+- Joint Rotation.
+- AnimationMixer.
+- Animation Clips.
+
+Nếu mô hình chưa có Skeleton, phải thông báo.
+
+Đối với mô hình không có Rig, hướng dẫn người dùng nhập mô hình đã được rig hoặc dùng công cụ phù hợp.
+
+G. CHARACTER LOCK
+
+Khóa nhận dạng nhân vật giữa các phân cảnh.
+
+Không tự thay đổi:
+
+- Ngoại hình.
+- Trang phục.
+- Màu sắc.
+- Tỷ lệ cơ thể.
+- Đặc điểm nhận dạng.
+
+Chỉ thay đổi biểu cảm, tư thế và chuyển động theo dữ liệu được hỗ trợ.
+
+---
+
+VII. EXPRESSION LIBRARY – THƯ VIỆN BIỂU CẢM
+
+Tạo thư viện biểu cảm cho nhân vật.
+
+Bao gồm:
+
+- Neutral.
+- Happy.
+- Very Happy.
+- Sad.
+- Crying.
+- Angry.
+- Surprised.
+- Scared.
+- Laughing.
+- Thinking.
+- Confused.
+- Shy.
+- Determined.
+- Tired.
+- Disappointed.
+
+Mỗi biểu cảm có:
+
+- Expression ID.
+- Name.
+- Preview.
+- Description.
+- Intensity.
+- Duration.
+- Compatible Character.
+
+Cho phép tạo thêm biểu cảm bằng cách tải ảnh hoặc cấu hình các bộ phận khuôn mặt.
+
+Đối với 2D:
+
+- Sử dụng ảnh biểu cảm thay thế.
+- Sử dụng bộ phận khuôn mặt riêng nếu có Rig.
+- Hỗ trợ Sprite Sheet.
+
+Đối với 3D:
+
+- Sử dụng Morph Targets hoặc Blend Shapes khi mô hình hỗ trợ.
+- Có thể dùng Animation Clip biểu cảm nếu có.
+
+Không tự tạo biểu cảm mới nếu không có dữ liệu.
+
+---
+
+VIII. POSE & ACTION LIBRARY
+
+Xây dựng thư viện tư thế và hành động.
+
+Pose Library
+
+- Standing.
+- Sitting.
+- Kneeling.
+- Squatting.
+- Bending.
+- Lying.
+- Arms Crossed.
+- Hands Raised.
+- Holding Object.
+- Pointing.
+
+Action Library
+
+- Idle.
+- Walk.
+- Run.
+- Jump.
+- Sit.
+- Stand.
+- Wave.
+- Talk.
+- Turn Head.
+- Blink.
+- Smile.
+- Cry.
+- Look Left.
+- Look Right.
+- Fall.
+- Rise.
+- Open Door.
+- Pick Up Object.
+- Put Down Object.
+- Hold Object.
+
+Mỗi hành động có:
+
+- Action ID.
+- Preview.
+- Compatible Character.
+- Duration.
+- Speed.
+- Direction.
+- Start Pose.
+- End Pose.
+- Loop.
+- Keyframe Data.
+
+Cho phép người dùng chỉnh sửa, lưu và tái sử dụng.
+
+Đối với 2D phẳng, chỉ sử dụng ảnh tư thế có sẵn hoặc chuyển động phù hợp.
+
+Đối với 2D Rig và 3D Rig, hỗ trợ điều khiển các khớp tương ứng.
+
+---
+
+IX. SCRIPT STUDIO – QUẢN LÝ KỊCH BẢN
+
+Cho phép:
+
+- Dán nội dung.
+- Viết nội dung.
+- Upload TXT.
+- Upload DOCX.
+- Upload SRT.
+
+Chia kịch bản thành các phân cảnh.
+
+Sử dụng quy tắc phân tích văn bản, tiêu đề cảnh, số thứ tự và dấu phân cách.
+
+Không sử dụng AI.
+
+Mỗi phân cảnh gồm:
+
+- Scene ID.
+- Scene Name.
+- Scene Description.
+- Characters.
+- Dialogue.
+- Actions.
+- Expressions.
+- Poses.
+- Background.
+- Props.
+- Audio.
+- Camera.
+- Lighting.
+- Duration.
+- Timeline Events.
+
+Cho phép:
+
+- Add Scene.
+- Edit Scene.
+- Delete Scene.
+- Duplicate Scene.
+- Split Scene.
+- Merge Scene.
+- Reorder Scene.
+
+Có thể chỉnh sửa nội dung mà không làm mất tài nguyên đã gán.
+
+---
+
+X. CORE MODULE – AUTOMATIC SCENE CREATOR
+
+Đây là tính năng quan trọng nhất của toàn bộ ANIMATION STUDIO.
+
+Mục tiêu:
+
+Người dùng chỉ cần tải hình ảnh nhân vật và nhập prompt mô tả phân cảnh.
+
+Ứng dụng sẽ tự động phân tích, lựa chọn và kết hợp các tài nguyên để tạo ra bản dựng cảnh hoàn chỉnh.
+
+Không dùng AI API.
+
+A. INPUT SYSTEM
+
+Cho phép:
+
+1. Upload một hoặc nhiều ảnh nhân vật.
+2. Chọn nhân vật trong Character Library.
+3. Chọn ảnh tham chiếu nhân vật.
+4. Upload background.
+5. Chọn background có sẵn.
+6. Upload props.
+7. Chọn props có sẵn.
+8. Nhập prompt phân cảnh.
+9. Nhập lời thoại.
+10. Chọn 2D, 3D hoặc Hybrid.
+11. Chọn tỷ lệ khung hình.
+12. Chọn thời lượng.
+
+B. SCRIPT PROMPT PARSER
+
+Phân tích prompt thành các thành phần:
+
+- Scene Description.
+- Character Names.
+- Character Actions.
+- Emotions.
+- Facial Expressions.
+- Body Poses.
+- Dialogue.
+- Background Location.
+- Props.
+- Sound Effects.
+- Music.
+- Camera.
+- Lighting.
+- Duration.
+- Event Order.
+
+Sử dụng:
+
+- Vietnamese Keyword Dictionary.
+- Rule-based Text Analysis.
+- Context Rules.
+- Sentence Parsing.
+- Character Matching.
+- Action Matching.
+- Expression Matching.
+
+Không chỉ tìm từ khóa đơn lẻ.
+
+Cần sử dụng ngữ cảnh câu và các câu liền kề để tránh hiểu sai.
+
+Ví dụ:
+"Cậu bé không vui" không được phân tích thành Happy chỉ vì xuất hiện từ "vui".
+
+Nếu không xác định được nhân vật, hành động hoặc cảm xúc, yêu cầu người dùng xác nhận.
+
+C. CHARACTER MATCHER
+
+Đối chiếu tên nhân vật trong prompt với Character ID.
+
+Nếu có nhiều nhân vật cùng tên hoặc chưa xác định được nhân vật, hiển thị danh sách để người dùng chọn.
+
+Giữ nguyên Character Reference.
+
+Không tự thay đổi thiết kế nhân vật.
+
+D. EXPRESSION MATCHER
+
+Tự động đề xuất biểu cảm dựa trên nội dung.
+
+Ví dụ:
+
+- Ngạc nhiên → Surprised.
+- Buồn bã → Sad.
+- Vui mừng → Happy.
+- Sợ hãi → Scared.
+- Tức giận → Angry.
+- Suy nghĩ → Thinking.
+
+Cho phép điều chỉnh cường độ biểu cảm.
+
+Không áp dụng biểu cảm nếu không có dữ liệu phù hợp.
+
+E. POSE MATCHER
+
+Tìm tư thế tương ứng trong Pose Library.
+
+Ví dụ:
+
+- Đang đứng → Standing.
+- Cúi xuống → Bending.
+- Quỳ xuống → Kneeling.
+- Ngồi xuống → Sitting.
+- Giơ tay → Hands Raised.
+
+F. ACTION PLANNER
+
+Phân tích các hành động và sắp xếp thành chuỗi.
+
+Ví dụ prompt:
+
+"Một cậu bé bước vào phòng, nhìn thấy hộp quà trên bàn, ngạc nhiên, tiến lại gần và mở hộp quà."
+
+Kết quả:
+
+1. Walk Into Room.
+2. Stop.
+3. Look At Gift.
+4. Surprised Expression.
+5. Walk Toward Table.
+6. Bend Forward.
+7. Hold Gift Box.
+8. Open Gift Box.
+
+Mỗi hành động có:
+
+- Start Time.
+- Duration.
+- Speed.
+- Start Pose.
+- End Pose.
+- Transition.
+- Animation Data.
+
+Nếu thiếu animation phù hợp, thông báo và cho phép người dùng lựa chọn hành động thay thế.
+
+G. BACKGROUND MATCHER
+
+Phân tích địa điểm trong prompt.
+
+Ví dụ:
+
+- Phòng ngủ.
+- Trường học.
+- Siêu thị.
+- Khu rừng.
+- Bãi biển.
+- Thành phố.
+- Cung điện.
+- Nhà hàng.
+
+Tìm tài nguyên tương ứng trong Background Library.
+
+Nếu không có:
+
+- Cho phép upload ảnh.
+- Cho phép tạo bối cảnh thủ công trong Scene Editor.
+- Cho phép chọn tài nguyên thay thế.
+
+Không tự tạo ảnh mới bằng AI.
+
+H. PROPS MATCHER
+
+Tìm đạo cụ được nhắc đến:
+
+- Bàn.
+- Ghế.
+- Hộp quà.
+- Sách.
+- Điện thoại.
+- Cửa.
+- Xe.
+- Cây.
+- Đồ vật.
+
+Nếu có tài nguyên phù hợp, tự gán vào cảnh.
+
+Nếu không có, yêu cầu người dùng bổ sung.
+
+I. DIALOGUE PLANNER
+
+Trích xuất lời thoại.
+
+Liên kết lời thoại với nhân vật tương ứng.
+
+Tạo Dialogue Track.
+
+Cho phép:
+
+- Upload file thoại.
+- Chọn audio có sẵn.
+- Chỉnh vị trí.
+- Chỉnh thời lượng.
+- Thêm phụ đề.
+- Điều chỉnh thời gian xuất hiện.
+
+Không tự tạo giọng nói bằng AI.
+
+J. AUDIO PLANNER
+
+Đề xuất âm thanh từ thư viện:
+
+- Footsteps.
+- Door Opening.
+- Door Closing.
+- Wind.
+- Rain.
+- Birds.
+- Applause.
+- Explosion.
+- Magic Effects.
+- Background Music.
+
+Cho phép:
+
+- Chọn.
+- Preview.
+- Add.
+- Replace.
+- Remove.
+- Adjust Volume.
+- Fade In.
+- Fade Out.
+
+Nếu không có âm thanh phù hợp, hiển thị thông báo.
+
+K. CAMERA PLANNER
+
+Tự đề xuất các góc quay:
+
+- Wide Shot.
+- Medium Shot.
+- Close-up.
+- Tracking Shot.
+- Pan.
+- Zoom.
+- Camera Follow.
+
+Có thể thay đổi góc quay bằng Camera Track.
+
+Đối với 3D, dùng Three.js Camera.
+
+Đối với 2D, dùng PixiJS Camera/Viewport.
+
+L. SCENE COMPOSER
+
+Kết hợp:
+
+- Characters.
+- Background.
+- Props.
+- Expressions.
+- Poses.
+- Actions.
+- Dialogue.
+- Audio.
+- Camera.
+- Lighting.
+
+Tạo một Scene hoàn chỉnh trong Scene Editor.
+
+Tự tạo Timeline tương ứng.
+
+M. SCENE PREVIEW
+
+Trước khi xác nhận, hiển thị:
+
+- Hình ảnh nhân vật.
+- Bối cảnh.
+- Đạo cụ.
+- Biểu cảm.
+- Tư thế.
+- Hành động.
+- Lời thoại.
+- Âm thanh.
+- Camera.
+- Timeline.
+
+Cho phép:
+
+- Confirm Scene.
+- Change Character.
+- Change Expression.
+- Change Pose.
+- Change Action.
+- Change Background.
+- Change Props.
+- Edit Dialogue.
+- Change Audio.
+- Edit Camera.
+- Regenerate Arrangement.
+
+Regenerate Arrangement chỉ được sắp xếp lại các tài nguyên hiện có, không được gọi AI để tạo nội dung mới.
+
+---
+
+XI. SCENE EDITOR – DỰNG PHÂN CẢNH
+
+Mỗi cảnh có một sân khấu riêng.
+
+Hỗ trợ:
+
+- Thêm nhân vật.
+- Thêm bối cảnh.
+- Thêm đạo cụ.
+- Thêm hiệu ứng.
+- Điều khiển camera.
+- Điều chỉnh ánh sáng.
+- Điều chỉnh thời lượng.
+
+Có các công cụ:
+
+- Select.
+- Move.
+- Rotate.
+- Scale.
+- Duplicate.
+- Delete.
+- Lock.
+- Hide.
+- Layer.
+- Align.
+- Grid Snap.
+
+Hỗ trợ xem trước riêng từng cảnh.
+
+Có thể mở lại cảnh đã tạo và tiếp tục chỉnh sửa.
+
+---
+
+XII. 2D ANIMATION ENGINE
+
+Sử dụng PixiJS và GSAP.
+
+Hỗ trợ:
+
+- Character Movement.
+- Sprite Animation.
+- 2D Rigging.
+- Keyframe Animation.
+- Motion Path.
+- Opacity.
+- Rotation.
+- Scale.
+- Position X/Y.
+- Easing.
+- Loop.
+- Speed Control.
+
+Có thể tạo chuyển động từ các mẫu có sẵn.
+
+Hỗ trợ lưu animation thành Preset.
+
+---
+
+XIII. 3D ANIMATION ENGINE
+
+Sử dụng Three.js và React Three Fiber.
+
+Hỗ trợ:
+
+- GLB/GLTF Import.
+- VRM Import.
+- Skeleton.
+- AnimationMixer.
+- Animation Clips.
+- Keyframe.
+- Camera Control.
+- Material.
+- Texture.
+- Lighting.
+- Shadows.
+- Environment.
+- Motion Path.
+
+Cho phép:
+
+- Play.
+- Pause.
+- Stop.
+- Change Speed.
+- Loop.
+- Blend Animation nếu tương thích.
+
+Không tự tạo Rig cho mô hình không có dữ liệu Rig.
+
+---
+
+XIV. HYBRID ANIMATION ENGINE
+
+Cho phép kết hợp:
+
+- Nhân vật 2D.
+- Nhân vật 3D.
+- Background 2D.
+- Background 3D.
+- Props 2D.
+- Props 3D.
+- Effects 2D.
+- Effects 3D.
+
+Sử dụng:
+
+- PixiJS Renderer.
+- Three.js Renderer.
+- Hybrid Compositor.
+- Canvas Compositing.
+
+Không ép hai renderer vào cùng một bộ máy.
+
+Sử dụng Unified Timeline để đồng bộ.
+
+Hỗ trợ:
+
+- Layer Order.
+- Opacity.
+- Position.
+- Scale.
+- Camera.
+- Timing.
+- Audio.
+- Effects.
+
+Xuất toàn bộ thành một video thống nhất.
+
+---
+
+XV. TIMELINE EDITOR
+
+Xây dựng Timeline đa lớp.
+
+Các Track:
+
+1. Background.
+2. Character.
+3. Character Expressions.
+4. Character Actions.
+5. 2D Animation.
+6. 3D Animation.
+7. Props.
+8. Camera.
+9. Effects.
+10. Voice.
+11. Music.
+12. Sound Effects.
+13. Subtitles.
+
+Chức năng:
+
+- Drag and Drop.
+- Cut.
+- Split.
+- Trim.
+- Move.
+- Duplicate.
+- Delete.
+- Copy.
+- Paste.
+- Keyframe.
+- Zoom.
+- Snap.
+- Undo.
+- Redo.
+
+Có:
+
+- Play.
+- Pause.
+- Stop.
+- Previous Frame.
+- Next Frame.
+- Go to Start.
+- Go to End.
+
+Tất cả Track phải đồng bộ với Scene Editor.
+
+Sử dụng một hệ thống thời gian thống nhất cho 2D, 3D, âm thanh và video.
+
+---
+
+XVI. AUDIO STUDIO
+
+Sử dụng Web Audio API.
+
+Hỗ trợ:
+
+- MP3.
+- WAV.
+- Các định dạng được trình duyệt giải mã.
+
+Chức năng:
+
+- Voice Over.
+- Dialogue.
+- Music.
+- Sound Effects.
+- Volume.
+- Fade In.
+- Fade Out.
+- Trim.
+- Waveform.
+- Audio Timing.
+- Audio Mixer.
+
+Hỗ trợ phụ đề SRT.
+
+Không sử dụng AI TTS.
+
+---
+
+XVII. QUICK MOVIE BUILDER
+
+Đây là chế độ dựng phim dành cho người mới.
+
+Quy trình:
+
+1. Nhập kịch bản.
+2. Tải ảnh nhân vật.
+3. Chọn loại phim.
+4. Phân tích kịch bản.
+5. Xác nhận nhân vật.
+6. Chọn bối cảnh.
+7. Xác nhận biểu cảm.
+8. Xác nhận tư thế.
+9. Xác nhận hành động.
+10. Thêm lời thoại.
+11. Chọn âm thanh.
+12. Tạo các phân cảnh.
+13. Tạo Timeline.
+14. Xem trước toàn bộ phim.
+15. Chỉnh sửa.
+16. Xuất video.
+
+Tự động hóa tối đa thao tác nhưng luôn cho phép người dùng kiểm soát.
+
+---
+
+XVIII. VIDEO PREVIEW AND EXPORT
+
+Hỗ trợ tỷ lệ:
+
+- 9:16.
+- 16:9.
+- 1:1.
+- Custom.
+
+Độ phân giải:
+
+- 720p.
+- 1080p.
+- 4K nếu thiết bị hỗ trợ.
+
+FPS:
+
+- 24. 
+- 30. 
+- 60. 
+
+Định dạng:
+
+- MP4 H.264.
+- WebM.
+
+Ưu tiên WebCodecs khi trình duyệt hỗ trợ.
+
+Sử dụng MP4 Muxer tương thích.
+
+MediaRecorder là phương án ghi hình thay thế phù hợp.
+
+FFmpeg.wasm là phương án dự phòng cho xử lý và chuyển đổi.
+
+Không đổi đuôi WebM thành MP4.
+
+Yêu cầu:
+
+- Đồng bộ hình ảnh và âm thanh.
+- Render theo thời gian dự án.
+- Không phụ thuộc tốc độ phát của màn hình.
+- Render theo từng đoạn khi cần.
+- Có Progress.
+- Có Cancel.
+- Có Error Handling.
+- Có Memory Check.
+- Có khả năng phục hồi sau lỗi khi có thể.
+
+Kiểm tra codec trước khi render.
+
+Nếu thiết bị không hỗ trợ, thông báo rõ và đề xuất cấu hình khác.
+
+---
+
+XIX. PROJECT MANAGER AND STORAGE
+
+Sử dụng IndexedDB làm hệ thống lưu trữ mặc định.
+
+Cho phép:
+
+- Create Project.
+- Open Project.
+- Save Project.
+- Rename.
+- Duplicate.
+- Delete.
+- Backup.
+- Restore.
+
+Có Autosave và trạng thái:
+
+- Saving.
+- Saved.
+- Save Error.
+
+Hỗ trợ xuất/nhập ZIP Project Package chứa:
+
+- Project JSON.
+- Character Assets.
+- 2D Images.
+- 3D Models.
+- Background.
+- Props.
+- Animation Data.
+- Audio.
+- Subtitles.
+
+Dùng ID ổn định cho mọi tài nguyên.
+
+Không dùng Blob URL hoặc Object URL làm ID lưu trữ lâu dài.
+
+Có Project Schema Version và cơ chế Migration.
+
+Ưu tiên Local-first và Offline-capable.
+
+Nếu tích hợp Supabase:
+
+- Chỉ sử dụng khi người dùng thực sự cần đồng bộ hoặc tài khoản.
+- Không bắt buộc kết nối Supabase để dựng phim.
+- Không đưa Service Role Key vào frontend.
+- Không lưu video render lớn mặc định.
+- Hạn chế Realtime và các truy vấn không cần thiết.
+- Không tải lại toàn bộ tài nguyên nếu không có thay đổi.
+
+---
+
+XX. RESPONSIVE DESIGN
+
+Desktop:
+
+- Full Scene Editor.
+- Full Timeline.
+- 2D/3D/Hybrid Workspace.
+- Asset Manager.
+- Audio Mixer.
+- Export Panel.
+
+Mobile:
+
+- Quản lý dự án.
+- Nhập kịch bản.
+- Quản lý nhân vật.
+- Chọn bối cảnh.
+- Chỉnh sửa cảnh cơ bản.
+- Chọn biểu cảm và hành động.
+- Preview.
+- Export trong giới hạn thiết bị.
+
+Timeline nâng cao và 3D Modeling có thể được rút gọn trên điện thoại.
+
+Không làm giao diện desktop bị vỡ khi sử dụng trên màn hình nhỏ.
+
+---
+
+XXI. PERFORMANCE AND MEMORY MANAGEMENT
+
+Đây là yêu cầu bắt buộc.
+
+- Lazy Loading.
+- Asset Caching.
+- Web Workers.
+- Giải phóng Texture.
+- Giải phóng AudioBuffer.
+- Giải phóng GPU Resources.
+- Không tải toàn bộ tài nguyên cùng lúc.
+- Không render lại toàn bộ khi chỉ một đối tượng thay đổi.
+- Không khóa UI khi render.
+- Có Low Performance Mode.
+- Có cảnh báo bộ nhớ.
+- Hỗ trợ giới hạn tài nguyên trên thiết bị di động.
+
+Đối với Canvas Export:
+
+- Sử dụng Canvas 2D thuần.
+- Không phụ thuộc thư viện chụp DOM.
+- Chờ document.fonts.ready trước khi render chữ.
+- Dùng font Roboto, sans-serif.
+- Giới hạn kích thước mỗi chiều tối đa 8192 px.
+- Giới hạn tổng diện tích dưới 15.000.000 pixels.
+- Tự động điều chỉnh tỷ lệ từ 0.5x đến 2x.
+- Ưu tiên PNG.
+- Có Preview trước khi xuất.
+- Xử lý lỗi bộ nhớ trên thiết bị di động.
+
+---
+
+XXII. PROJECT VALIDATOR
+
+Trước khi xuất phim, kiểm tra:
+
+- Missing Character.
+- Missing Background.
+- Missing Props.
+- Missing Audio.
+- Invalid Model.
+- Missing Skeleton.
+- Unsupported Animation.
+- Zero Duration.
+- Timeline Conflict.
+- Object Outside Frame.
+- Unsupported Codec.
+- Insufficient Memory.
+
+Hiển thị lỗi và hướng dẫn sửa.
+
+Không giả lập thành công.
+
+---
+
+XXIII. KIẾN TRÚC SOURCE CODE
+
+Tổ chức theo module:
+
+src/
+app/
+components/
+pages/
+
+modules/
+dashboard/
+movie-creator/
+project-manager/
+script-studio/
+character-studio/
+expression-library/
+pose-action-library/
+background-studio/
+asset-library/
+automatic-scene-creator/
+scene-editor/
+animation-2d/
+animation-3d/
+hybrid-animation/
+timeline-editor/
+audio-studio/
+video-export/
+project-validator/
+
+engines/
+renderer-2d/
+renderer-3d/
+hybrid-compositor/
+scene-parser/
+expression-engine/
+pose-engine/
+action-engine/
+scene-composer/
+timeline-engine/
+audio-engine/
+export-engine/
+
+services/
+storage/
+asset-manager/
+project-service/
+
+store/
+hooks/
+types/
+utils/
+workers/
+
+Không viết toàn bộ ứng dụng trong một component.
+
+Tách biệt:
+
+- UI.
+- Business Logic.
+- Rendering Engine.
+- Animation Engine.
+- Storage.
+- Export Engine.
+
+Mọi module phải có giao diện kết nối rõ ràng.
+
+---
+
+XXIV. QUY TRÌNH PHÁT TRIỂN THEO GIAI ĐOẠN
+
+Không cố gắng xây dựng toàn bộ sản phẩm trong một lần.
+
+Ưu tiên hoàn thiện từng giai đoạn.
+
+PHASE 1 – CORE APPLICATION
+
+- Giao diện.
+- Project Manager.
+- IndexedDB.
+- Asset Library.
+- Character Studio.
+- Character Reference.
+
+PHASE 2 – SCRIPT STUDIO
+
+- Script Input.
+- Scene Parser.
+- Scene Management.
+- Dialogue Extraction.
+- Scene Structure.
+
+PHASE 3 – AUTOMATIC SCENE CREATOR
+
+- Character Matcher.
+- Expression Matcher.
+- Pose Matcher.
+- Action Planner.
+- Background Matcher.
+- Props Matcher.
+- Dialogue Planner.
+- Audio Planner.
+- Camera Planner.
+- Scene Composer.
+
+Đây là giai đoạn cần ưu tiên cao nhất sau khi hoàn thành nền tảng.
+
+PHASE 4 – 2D ANIMATION
+
+- PixiJS.
+- Scene Editor.
+- Sprite.
+- 2D Rig.
+- Keyframe.
+- GSAP.
+
+PHASE 5 – TIMELINE AND AUDIO
+
+- Unified Timeline.
+- Voice Track.
+- Music Track.
+- Sound Effects.
+- Subtitle Track.
+- Audio Synchronization.
+
+PHASE 6 – 3D ANIMATION
+
+- Three.js.
+- React Three Fiber.
+- GLB/GLTF.
+- VRM.
+- Skeleton.
+- AnimationMixer.
+- Camera.
+- Lighting.
+- Material.
+
+PHASE 7 – HYBRID ANIMATION
+
+- PixiJS and Three.js Integration.
+- Hybrid Compositor.
+- Unified Timeline.
+- 2D/3D Synchronization.
+
+PHASE 8 – VIDEO EXPORT
+
+- WebCodecs.
+- MP4 Muxer.
+- MediaRecorder.
+- FFmpeg.wasm.
+- Preview.
+- Render Progress.
+- Download.
+
+PHASE 9 – OPTIMIZATION AND QA
+
+- Responsive.
+- Performance.
+- Memory.
+- Validator.
+- Backup.
+- Restore.
+- Testing.
+- Vercel Deployment.
+
+---
+
+XXV. KIỂM THỬ BẮT BUỘC
+
+TEST 01:
+Tạo dự án mới và lưu.
+
+TEST 02:
+Upload hình ảnh nhân vật 2D.
+
+TEST 03:
+Lưu và tái sử dụng Character Reference.
+
+TEST 04:
+Nhập prompt phân cảnh.
+
+TEST 05:
+Phân tích nhân vật và lời thoại.
+
+TEST 06:
+Đề xuất biểu cảm.
+
+TEST 07:
+Đề xuất tư thế và hành động.
+
+TEST 08:
+Tìm bối cảnh và đạo cụ trong thư viện.
+
+TEST 09:
+Tạo phân cảnh hoàn chỉnh.
+
+TEST 10:
+Chỉnh sửa và xem trước phân cảnh.
+
+TEST 11:
+Tạo Timeline từ phân cảnh.
+
+TEST 12:
+Thêm âm thanh và phụ đề.
+
+TEST 13:
+Nhập mô hình GLB và phát Animation Clip.
+
+TEST 14:
+Tạo cảnh Hybrid.
+
+TEST 15:
+Xuất video 2D.
+
+TEST 16:
+Xuất video 3D.
+
+TEST 17:
+Xuất video Hybrid.
+
+TEST 18:
+Lưu, đóng và mở lại dự án.
+
+TEST 19:
+Kiểm tra trên máy tính và điện thoại.
+
+TEST 20:
+Kiểm tra lỗi render, bộ nhớ và khả năng phục hồi.
+
+Không đánh dấu hoàn thành nếu chỉ có giao diện.
+
+---
+
+XXVI. QUY TẮC BẢO TOÀN MÃ NGUỒN
+
+Trong suốt quá trình phát triển:
+
+- Không xóa chức năng cũ.
+- Không phá vỡ các module đã hoàn thành.
+- Không thay thế chức năng thực tế bằng dữ liệu demo.
+- Không tạo nút không có chức năng.
+- Không tạo thông báo thành công giả.
+- Không bỏ qua lỗi TypeScript.
+- Không bỏ qua lỗi runtime.
+- Không thay đổi cấu trúc dữ liệu tùy tiện.
+- Phải có Migration khi thay đổi schema.
+- Phải kiểm tra các module liên quan sau mỗi lần sửa.
+
+Trước khi nâng cấp:
+
+1. Kiểm tra mã nguồn hiện tại.
+2. Xác định chức năng đã hoàn thành.
+3. Xác định phần còn thiếu.
+4. Lập kế hoạch thay đổi.
+5. Giữ nguyên chức năng đang hoạt động.
+6. Triển khai phần cần thiết.
+7. Chạy kiểm thử.
+8. Báo cáo kết quả trung thực.
+
+---
+
+XXVII. TRIỂN KHAI VERCEL
+
+Ứng dụng phải có thể build và triển khai trên Vercel.
+
+Yêu cầu:
+
+- React/Vite Build thành công.
+- Không có lỗi import.
+- Không có lỗi TypeScript nghiêm trọng.
+- Không phụ thuộc file hệ thống trên máy chủ.
+- Có cấu hình SPA routing phù hợp.
+- Quản lý tài nguyên cục bộ bằng IndexedDB.
+- Không cần backend liên tục để dựng phim.
+- Không bắt buộc Supabase.
+- Không chứa API Key bí mật trong frontend.
+
+---
+
+XXVIII. CHỈ THỊ BẮT ĐẦU XÂY DỰNG
+
+Hãy bắt đầu phát triển ANIMATION STUDIO theo toàn bộ Master Prompt này.
+
+Không chỉ trình bày kế hoạch hoặc tạo giao diện minh họa.
+
+Phải viết mã nguồn thực tế.
+
+Bắt đầu từ PHASE 1.
+
+Sau khi hoàn thành mỗi Phase, hãy báo cáo:
+
+1. Những chức năng đã hoàn thành.
+2. Những chức năng chưa hoàn thành.
+3. Các file đã tạo hoặc sửa.
+4. Các lỗi còn tồn tại.
+5. Kết quả kiểm thử.
+6. Các giới hạn kỹ thuật cần lưu ý.
+
+Không chuyển sang Phase tiếp theo nếu các chức năng cốt lõi của Phase hiện tại chưa hoạt động.
+
+Ưu tiên chất lượng, độ ổn định, tính dễ sử dụng và khả năng mở rộng.
+
+MỤC TIÊU CUỐI CÙNG:
+
+ANIMATION STUDIO phải trở thành một phần mềm dựng phim độc lập, cho phép người dùng đưa hình ảnh nhân vật và kịch bản vào, tự động dàn dựng phân cảnh dựa trên thư viện tài nguyên, tạo biểu cảm, tư thế, hành động, bối cảnh, lời thoại, âm thanh, camera và Timeline; sau đó chỉnh sửa, dựng phim 2D, 3D hoặc Hybrid và xuất thành video hoàn chỉnh.
+
+Toàn bộ quy trình vận hành không phụ thuộc vào dịch vụ tạo nội dung AI hoặc lượt sử dụng AI API.
